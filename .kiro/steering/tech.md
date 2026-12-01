@@ -14,8 +14,14 @@
 Feeds are third-party URLs and most do not send CORS headers, so fetching is
 a fallback chain, in this order:
 1. Direct `fetch(url)`.
-2. `https://api.allorigins.win/raw?url=<encoded>`.
-3. `https://corsproxy.io/?url=<encoded>`.
+2. `https://api.codetabs.com/v1/proxy?quest=<url>`.
+3. `https://proxy.corsfix.com/?<url>`.
+4. `https://api.allorigins.win/raw?url=<encoded>`.
+5. `https://api.allorigins.win/get?url=<encoded>` (JSON envelope; the
+   `contents` field carries the feed XML).
+6. `https://api.cors.lol/?url=<encoded>`.
+
+(corsproxy.io was removed 2026-12-01: its anonymous endpoint answers 401.)
 
 A response only counts as success if it parses as RSS or Atom XML and yields
 a channel/feed title. Record per-feed status (`ok` / `error`) so the UI can
