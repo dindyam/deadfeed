@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DeadFeed resurrects the chronological feed: every post from the feeds you chose, in pure time order. No algorithm."
+    />
+    <title>DeadFeed — the chronological feed, resurrected</title>
+  </head>
+  <body>
+    <div class="fog" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">†</span>
+        <div>
+          <h1>DeadFeed</h1>
+          <p class="tagline">
+            The chronological feed died in 2016. We dug it up.
+            Every post, in order, no algorithm.
+          </p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <span id="unread-count" class="unread-count">0 unread</span>
+        <div class="view-toggle" role="group" aria-label="Choose view">
+          <button id="view-river-btn" type="button" class="is-active" aria-pressed="true">The River</button>
+          <button id="view-digest-btn" type="button" aria-pressed="false">Undertaker's Digest</button>
+        </div>
+        <button id="refresh-btn" type="button">↻ Raise the feeds</button>
+        <button id="mark-all-btn" type="button">Mark all read</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Summon a feed</h2>
+          <form id="add-feed-form">
+            <label class="visually-hidden" for="feed-url">RSS or Atom feed URL</label>
+            <input
+              id="feed-url"
+              type="url"
+              required
+              placeholder="https://example.com/feed.xml"
+              autocomplete="off"
+            />
+            <button type="submit">Add feed</button>
+          </form>
+          <p id="form-message" class="form-message" role="status"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Your crypt (feeds)</h2>
+          <ul id="feed-list" class="feed-list"></ul>
+        </section>
+
+        <section class="panel graveyard">
+          <h2>The Graveyard</h2>
+          <p class="graveyard-note">
+            Gone, but not forgotten. DeadFeed exists because these did it right.
+          </p>
+          <div class="tombstones">
+            <div class="tombstone"><span class="rip">RIP</span><strong>Google Reader</strong><span>2005 – 2013</span></div>
+            <div class="tombstone"><span class="rip">RIP</span><strong>The Chronological Feed</strong><span>2006 – 2016</span></div>
+            <div class="tombstone"><span class="rip">RIP</span><strong>Vine</strong><span>2013 – 2017</span></div>
+            <div class="tombstone"><span class="rip">RIP</span><strong>Google+</strong><span>2011 – 2019</span></div>
+            <div class="tombstone"><span class="rip">RIP</span><strong>StumbleUpon</strong><span>2001 – 2018</span></div>
+            <div class="tombstone"><span class="rip">RIP</span><strong>RSS as a default</strong><span>1999 – ~2013</span></div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="river-wrap">
+        <div id="river-view">
+          <p id="river-status" class="river-status" role="status"></p>
+          <div id="river-loading" class="river-loading" hidden aria-hidden="true">
+            <div class="ghost-row"></div>
+            <div class="ghost-row"></div>
+            <div class="ghost-row"></div>
+          </div>
+          <ol id="river" class="river"></ol>
+          <p id="river-rest" class="river-rest" hidden>
+            All quiet in the crypt — every post is at rest.
+          </p>
+          <p id="river-empty" class="river-empty" hidden>
+            The crypt is empty. Summon a feed and the dead shall post again.
+          </p>
+        </div>
+        <section id="digest-view" class="digest-view" hidden></section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        DeadFeed — a resurrection built for Kiroween 2026.
+        Time is the only ranking. †
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
