@@ -1,6 +1,5 @@
 // main.js — bootstrap and event wiring for DeadFeed.
 
-import './style.css'
 import { fetchFeed } from './feeds.js'
 import {
   loadState,
