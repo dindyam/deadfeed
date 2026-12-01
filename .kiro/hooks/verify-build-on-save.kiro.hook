@@ -1,0 +1,14 @@
+{
+  "name": "verify-build-on-save",
+  "version": "1",
+  "description": "Run the Vite production build whenever app source files are edited, so a broken demo path is caught the moment it happens — never in the final hours.",
+  "enabled": true,
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.js", "src/**/*.css", "index.html"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run build"
+  }
+}
