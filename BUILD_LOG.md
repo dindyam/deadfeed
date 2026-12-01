@@ -158,3 +158,21 @@ to tasks.md), then implementation followed the spec.
   reject CSS module imports). The Vite build output is unchanged (same
   asset hashes), so the app runs both from the built dist and directly
   from source.
+
+## Block 2 follow-up — fetch chain hardened (2026-12-01)
+
+- Live-site check in a real browser: the app boots and renders on GitHub
+  Pages, but all four seed feeds were unreachable through the original
+  chain (direct → allorigins raw → corsproxy). Verified separately that
+  all four seed feeds are alive (HTTP 200) and that corsproxy.io's
+  anonymous endpoint now answers 401 (account required) — the chain, not
+  the feeds, was the failure.
+- feeds.js: strategies are now { makeUrl, unwrap? } objects and the chain
+  is direct → codetabs → corsfix → allorigins raw → allorigins get (JSON
+  envelope unwrapped) → cors.lol. Specs updated to match
+  (design.md fetch-chain note, steering/tech.md strategy list).
+- Verified: npm run build passes; jsdom smoke test with a stubbed fetch
+  confirms the chain advances on failure (3 tries to a corsfix success),
+  the allorigins-get unwrap parses (5 tries), and total failure throws.
+  Real-browser confirmation on the live Pages site is still the open
+  check — public proxies rate-limit unpredictably per network.
