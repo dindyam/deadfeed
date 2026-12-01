@@ -6,8 +6,8 @@ export const MAX_ITEMS = 300
 
 // Seeded on first run so the river is alive immediately (Requirement R2).
 export const SEED_FEEDS = [
-  { url: 'https://hnrss.org/frontpage', title: 'Hacker News' },
-  { url: 'https://www.theverge.com/rss/index.xml', title: 'The Verge' },
+  { url: 'https://feeds.arstechnica.com/arstechnica/index', title: 'Ars Technica' },
+  { url: 'https://www.theguardian.com/world/rss', title: 'The Guardian' },
   { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', title: 'BBC World News' },
   { url: 'https://xkcd.com/atom.xml', title: 'xkcd' },
 ]
