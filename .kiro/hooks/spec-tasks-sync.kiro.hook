@@ -1,0 +1,14 @@
+{
+  "name": "spec-tasks-sync",
+  "version": "1",
+  "description": "When a spec file changes, prompt the agent to keep tasks.md honest: check off finished work and record any deviation from the spec.",
+  "enabled": true,
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/specs/deadfeed/requirements.md", ".kiro/specs/deadfeed/design.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A DeadFeed spec file just changed. Review .kiro/specs/deadfeed/tasks.md: mark any task the change completes, and if the implementation now diverges from the spec, add a dated entry under 'Deviations from spec'. Do not change the spec files themselves."
+  }
+}
