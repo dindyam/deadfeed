@@ -146,3 +146,15 @@ to tasks.md), then implementation followed the spec.
   (task 2.2): still pending, handled outside this local block.
 - Demo video, blog post, judge simulation, Devpost submission: later
   blocks, per plan.
+
+## Block 2 — repo + deploy fix (2026-12-01)
+- Repo populated on GitHub (github.com/dindyam/deadfeed) file by file via the
+  web editor; afterwards every uploaded file was fetched back and diffed
+  against the local copy — all identical (package.json and the two .kiro.hook
+  files differ only in JSON formatting).
+- GitHub Pages serves the repo root. To make the raw source run there,
+  index.html now links src/style.css directly and loads src/main.js with a
+  relative path, and main.js no longer imports the CSS (native browsers
+  reject CSS module imports). The Vite build output is unchanged (same
+  asset hashes), so the app runs both from the built dist and directly
+  from source.
