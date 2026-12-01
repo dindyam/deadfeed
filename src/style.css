@@ -1,0 +1,608 @@
+/* DeadFeed — graveyard theme.
+   Dark surfaces, tombstone motifs, one spectral accent. Legibility first:
+   the joke never gets in the way of reading.
+   Block 1 shipped the basic form; block 2 added the polish pass and the
+   digest styles (see the "Block 2 polish" section at the end). */
+
+:root {
+  --bg: #0a0d12;
+  --bg-panel: #12161f;
+  --bg-item: #151a24;
+  --border: #262d3d;
+  --text: #d7dce4;
+  --text-dim: #8b94a5;
+  --accent: #8be08b; /* spectral green */
+  --accent-dim: #3f6b4a;
+  --danger: #e08b8b;
+  --stone: #1c222e;
+  --stone-border: #39415a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #16202e 0%, transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+}
+
+.fog {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 22vh;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(139, 148, 165, 0.1), transparent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.brand-mark {
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(139, 224, 139, 0.45);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  color: var(--text-dim);
+  font-style: italic;
+  max-width: 34rem;
+}
+
+.header-stats {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.unread-count {
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+button {
+  background: var(--bg-item);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem 2rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Add-feed form */
+#add-feed-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#feed-url {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+}
+
+.form-message {
+  min-height: 1.4em;
+  color: var(--accent);
+  font-size: 0.92rem;
+  margin: 0.6rem 0 0;
+}
+
+/* Feed list */
+.feed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.feed-row:last-child {
+  border-bottom: none;
+}
+
+.feed-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-title {
+  font-weight: bold;
+}
+
+.feed-status {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.feed-status.is-ok {
+  color: var(--accent-dim);
+}
+
+.feed-status.is-error {
+  color: var(--danger);
+}
+
+.remove-feed-btn {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.55rem;
+}
+
+/* Graveyard tombstones */
+.graveyard-note {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-top: 0;
+}
+
+.tombstones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.tombstone {
+  background: var(--stone);
+  border: 1px solid var(--stone-border);
+  border-bottom: none;
+  /* rounded arch top = tombstone silhouette */
+  border-radius: 999px 999px 6px 6px / 90px 90px 6px 6px;
+  padding: 1.1rem 0.6rem 0.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+}
+
+.tombstone .rip {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  color: var(--text-dim);
+}
+
+.tombstone strong {
+  font-size: 0.92rem;
+}
+
+.tombstone span:last-child {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* River */
+.river-status {
+  color: var(--text-dim);
+  font-style: italic;
+  margin: 0 0 1rem;
+}
+
+.river {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.river-item {
+  background: var(--bg-item);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-dim);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.river-item:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-1px);
+}
+
+.river-item.is-read {
+  opacity: 0.45;
+  border-left-color: var(--border);
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.item-source {
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.item-title {
+  margin: 0.35rem 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.item-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.item-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.item-summary {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.mark-read-btn {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.6rem;
+}
+
+.read-mark {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.river-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 2rem 1.5rem;
+  color: var(--text-dim);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/* Block 2 polish: states, digest view, responsive, focus, motion      */
+/* ------------------------------------------------------------------ */
+
+::selection {
+  background: var(--accent-dim);
+  color: #eaffea;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Keep the reading column at a comfortable measure on wide screens. */
+.river-wrap {
+  max-width: 760px;
+  width: 100%;
+}
+
+/* View toggle */
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.view-toggle button.is-active {
+  background: var(--accent-dim);
+  color: #eaffea;
+}
+
+/* Form message: success vs error */
+.form-message.is-error {
+  color: var(--danger);
+}
+
+/* Loading ghosts (shown while the first raise is in flight) */
+.river-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.river-loading[hidden] {
+  display: none;
+}
+
+.ghost-row {
+  height: 5.2rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-dim);
+  border-radius: 8px;
+  background: linear-gradient(
+    100deg,
+    var(--bg-item) 40%,
+    #1b2230 50%,
+    var(--bg-item) 60%
+  );
+  background-size: 200% 100%;
+  animation: ghost-shimmer 1.4s infinite linear;
+}
+
+@keyframes ghost-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+/* All-read rest note */
+.river-rest {
+  color: var(--accent);
+  font-style: italic;
+  border: 1px dashed var(--accent-dim);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  text-align: center;
+  margin-top: 0.9rem;
+}
+
+/* Feed-list empty state */
+.feed-list-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  padding: 0.45rem 0;
+}
+
+/* Digest view */
+.digest-view {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+}
+
+.digest-title {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+.digest-date {
+  margin: 0.2rem 0 0;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.digest-totals {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 8px;
+  color: var(--accent);
+}
+
+.digest-section h3 {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.digest-top-list,
+.digest-source-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.digest-top-item,
+.digest-source-list li {
+  margin: 0.3rem 0;
+  line-height: 1.45;
+}
+
+.digest-item-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.digest-item-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.digest-top-item.is-read,
+.digest-source-list li.is-read {
+  opacity: 0.45;
+}
+
+.digest-source {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.digest-source:last-child {
+  border-bottom: none;
+}
+
+.digest-source-name {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.digest-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 1.2rem;
+}
+
+.digest-buried {
+  margin: 1.4rem 0 0;
+  color: var(--accent);
+  font-style: italic;
+  text-align: center;
+}
+
+.bury-day-btn {
+  margin-top: 1.4rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-color: var(--accent-dim);
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.bury-day-btn:hover {
+  background: var(--accent-dim);
+  color: #eaffea;
+}
+
+/* Small screens: stack the header, tighten padding, 1-col tombstones */
+@media (max-width: 560px) {
+  .site-header {
+    padding: 1.1rem 1rem 0.9rem;
+  }
+
+  .layout {
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .tombstones {
+    grid-template-columns: 1fr;
+  }
+
+  .digest-view {
+    padding: 1.1rem 1rem;
+  }
+
+  .item-meta {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-row {
+    animation: none;
+  }
+
+  .river-item {
+    transition: none;
+  }
+
+  .river-item:hover {
+    transform: none;
+  }
+}
