@@ -17,13 +17,15 @@ No framework, no router, no build-time data. The browser does everything.
 1. **Boot:** `store.load()` → if no saved state, seed the 4 demo feeds.
    Render cached items immediately (R5.2), then `refreshAll()`.
 2. **Fetch:** for each feed, `fetchFeed(url)` walks the fallback chain
-   (direct → allorigins → corsproxy) until a response parses as RSS/Atom.
+   (direct → codetabs → corsfix → allorigins raw → allorigins get →
+   cors.lol) until a response parses as RSS/Atom. corsproxy.io was
+   dropped after its anonymous endpoint began answering 401.
    Returns `{ title, items[] }` or throws.
-3. **Merge:** `river.mergeItems(existing, incoming)` dedupes by item id,
+4. **Merge:** `river.mergeItems(existing, incoming)` dedupes by item id,
    sorts by timestamp descending, caps at 300. This function is pure.
-4. **Render:** full re-render of the river list on state change. At ≤300
+5. **Render:** full re-render of the river list on state change. At ≤300
    items this is fast enough and keeps the code honest; no virtual DOM.
-5. **Mutations:** add/remove feed, mark read, mark all read → mutate store →
+6. **Mutations:** add/remove feed, mark read, mark all read → mutate store →
    `store.save()` → re-render.
 
 ## Key decisions
