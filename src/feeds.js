@@ -14,19 +14,38 @@ function withTimeout(promise, ms) {
   ])
 }
 
+// Each strategy is { makeUrl, unwrap? }: makeUrl builds the request URL
+// for a feed URL, and unwrap (when present) converts the response body
+// into the raw feed XML before parsing. corsproxy.io was dropped: its
+// anonymous endpoint now answers 401 (account required). The chain is
+// deliberately long and diverse — public proxies rate-limit and go down
+// independently, so depth here is what keeps the river flowing.
 const FETCH_STRATEGIES = [
-  (url) => url,
-  (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-  (url) => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+  { makeUrl: (url) => url },
+  { makeUrl: (url) => `https://api.codetabs.com/v1/proxy?quest=${url}` },
+  { makeUrl: (url) => `https://proxy.corsfix.com/?${url}` },
+  {
+    makeUrl: (url) =>
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  },
+  {
+    makeUrl: (url) =>
+      `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+    unwrap: (text) => JSON.parse(text).contents,
+  },
+  {
+    makeUrl: (url) => `https://api.cors.lol/?url=${encodeURIComponent(url)}`,
+  },
 ]
 
 // One strategy attempt: fetch the (possibly proxied) URL and parse the
 // body. Throws on network failure, HTTP error, or a body that is not a
 // feed — the caller treats all three the same way: try the next strategy.
-async function fetchAndParse(makeUrl, url) {
-  const res = await withTimeout(fetch(makeUrl(url)), FETCH_TIMEOUT_MS)
+async function fetchAndParse(strategy, url) {
+  const res = await withTimeout(fetch(strategy.makeUrl(url)), FETCH_TIMEOUT_MS)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  return parseFeed(await res.text(), url)
+  const text = await res.text()
+  return parseFeed(strategy.unwrap ? strategy.unwrap(text) : text, url)
 }
 
 export function stripHtml(html) {
@@ -119,9 +138,9 @@ export function parseFeed(xmlText, feedUrl) {
 // proxy that answers with an error page does not end the chain.
 export async function fetchFeed(url) {
   let lastError = null
-  for (const makeUrl of FETCH_STRATEGIES) {
+  for (const strategy of FETCH_STRATEGIES) {
     try {
-      return await fetchAndParse(makeUrl, url)
+      return await fetchAndParse(strategy, url)
     } catch (err) {
       lastError = err
     }
